@@ -4,7 +4,9 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
 
-public class Producto {
+import com.ipartek.formacion.oop.accesodatos.Identificable;
+
+public class Producto implements Identificable<Long>{
 	//constantes (static final)
 	private static final RoundingMode REDONDEO = RoundingMode.HALF_UP;
 	private static final int NUMERO_DECIMALES = 2;

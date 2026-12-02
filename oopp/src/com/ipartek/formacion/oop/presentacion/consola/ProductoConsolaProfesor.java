@@ -15,10 +15,10 @@ public class ProductoConsolaProfesor {
 		
 		
 //		System.out.println(dao.insertarProducto(new Producto("mesa",new BigDecimal("1234.5"))));
-		dao.insertarProducto(new Producto("mesa656",new BigDecimal("1234.5")));
-//		dao.modificarProducto(new Producto(24L,"nuevokl2",new BigDecimal("1234.5")));
+//		dao.insertar(new Producto("mesa656",new BigDecimal("1234.5")));
+		dao.modificar(new Producto(48L,"nuevokl2",new BigDecimal("1234.5")));
 		try {
-			dao.eliminarProducto(28L);
+			dao.borrar(26L);
 		} catch (Exception e) {
 			System.out.println("No existe ese usuario para borrarlo");
 		}

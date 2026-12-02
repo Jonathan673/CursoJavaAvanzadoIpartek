@@ -8,7 +8,7 @@ public class ClienteConsola {
 
 	public static void main(String[] args) {
 //		ProductoInterfaceCliente dao = new ProductoDaoCliente();
-		ProductoInterfaceCliente dao =  (ProductoInterfaceCliente) Fabrica.fabricar("dao.cliente");
+		ProductoInterfaceCliente dao = Fabrica.fabricar("dao.cliente");
 		
 		
 //		System.out.println(dao.insertarProducto(new Cliente(null,"Paco","Jones","123456789")));

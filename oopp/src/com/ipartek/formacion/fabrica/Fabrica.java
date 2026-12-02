@@ -1,18 +1,65 @@
 package com.ipartek.formacion.fabrica;
 
-import static com.ipartek.formacion.oop.accesodatos.Configuracion.PROPS;
+import java.io.IOException;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Properties;
+
+import com.ipartek.formacion.oop.exceptions.FabricaException;
 
 public class Fabrica {
 
-	public static Object fabricar(String clave) {
-
-		String clase = PROPS.getProperty(clave);
-
+	private static final Map<String, Object> objetos = new HashMap<>();
+	private static final Properties props = new Properties();
+	static {
 		try {
-			return Class.forName(clase).getDeclaredConstructor().newInstance();
+			props.load(Fabrica.class.getClassLoader().getResourceAsStream("oop.properties"));
+		} catch (IOException e) {
+			throw new FabricaException("Error al leer el fichero de configuración", e);
+		}
 
-		} catch (Exception e) {
-			throw new RuntimeException("Error al fabricar objeto: " + clave, e);
+	}
+
+	@SuppressWarnings("unchecked")
+	public static <T> T fabricar(String identificador) {
+		try {
+			if (objetos.containsKey(identificador)) {
+				return (T) objetos.get(identificador);
+			}
+
+			String nombreClase = props.getProperty(identificador);
+
+			Class<T> clase = (Class<T>) Class.forName(nombreClase);
+			Constructor<T> constructor = clase.getDeclaredConstructor();
+
+			T objeto = constructor.newInstance();
+
+			objetos.put(identificador, objeto);
+
+			return objeto;
+		} catch (ClassNotFoundException | NoSuchMethodException | InstantiationException | IllegalAccessException
+				| IllegalArgumentException | InvocationTargetException e) {
+			throw new FabricaException("No se ha podido crear el objeto " + identificador, e);
 		}
 	}
 }
+//verion anterior
+//public class Fabrica {
+//	
+//	public static Object fabricar(String clave) {
+//		
+//		String clase = PROPS.getProperty(clave);
+//		
+//		
+//		try {
+//			return Class.forName(clase).getDeclaredConstructor().newInstance();
+//			
+//		} catch (Exception e) {
+//			throw new RuntimeException("Error al fabricar objeto: " + clave, e);
+//		}
+//	}
+//	
+//	
+//}

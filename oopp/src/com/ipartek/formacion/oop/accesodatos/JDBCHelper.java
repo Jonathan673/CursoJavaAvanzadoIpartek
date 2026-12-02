@@ -49,7 +49,7 @@ public class JDBCHelper {
 		}
 	}
 
-	public <T> Iterable<T> ejecutarConsulta(String sql, Mapeador<T> mapeador, Object... args) {
+	public <T> Iterable<T> ejecutarConsulta(String sql, MapeadorSelect<T> mapeador, Object... args) {
 		// try with resources
 		try {
 			PreparedStatement pst = crearPreparedStatement(sql);
@@ -72,16 +72,15 @@ public class JDBCHelper {
 		}
 
 	}
-	
-	public <T>Optional<T> ejecutarConsultaUno(String sql, Mapeador<T> mapeador,Object... args) {
-		Iterable<T> objetos =  ejecutarConsulta(sql, mapeador,args);
-		
-		if(objetos.iterator().hasNext()) {
+
+	public <T> Optional<T> ejecutarConsultaUno(String sql, MapeadorSelect<T> mapeador, Object... args) {
+		Iterable<T> objetos = ejecutarConsulta(sql, mapeador, args);
+
+		if (objetos.iterator().hasNext()) {
 			return Optional.of(objetos.iterator().next());
 		}
 		return Optional.empty();
 	}
-
 
 	public Optional<Long> ejecutarCambio(String sql, Object... args) {
 		// try with resources, usaremos ademas prepared statement
@@ -94,18 +93,23 @@ public class JDBCHelper {
 			}
 
 			regAfectados(pst.executeUpdate());
-			
+
 			ResultSet rs = pst.getGeneratedKeys();
-			rs.next();
-			Long id = rs.getLong(1);
-			return Optional.of(id);
+//			rs.next();
+//			Long id = rs.getLong(1);
+//			return Optional.of(id);
+			if (rs.next()) {
+				return Optional.of(rs.getLong(1));
+			}
+
+			return Optional.empty();
 		} catch (SQLException e) {
 			throw new AccesoDatosException("Error al obtener el producto", e);
 		} finally {
 			cerrarConexion();
 		}
 	}
-	
+
 	public void regAfectados(int numeroRegistrosModificados) {
 		if (numeroRegistrosModificados != 1) {
 			throw new AccesoDatosException("¡Se han cambiado %s registros!" + numeroRegistrosModificados);

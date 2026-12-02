@@ -16,15 +16,15 @@ public interface DaoInterface<T> {
 		throw new AccesoDatosException("No Implementado");
 	}
 
-	default T insertarProducto(T objeto) {
+	default T insertar(T objeto) {
 		throw new AccesoDatosException("No Implementado");
 	}
 
-	default T modificarProducto(T objeto) {
+	default T modificar(T objeto) {
 		throw new AccesoDatosException("No Implementado");
 	}
 
-	default void eliminarProducto(Long id) {
+	default void borrar(Long id) {
 		throw new AccesoDatosException("No Implementado");
 	}
 }

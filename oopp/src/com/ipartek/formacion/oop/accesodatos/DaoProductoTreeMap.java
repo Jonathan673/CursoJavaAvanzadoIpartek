@@ -30,7 +30,7 @@ public class DaoProductoTreeMap implements ProductoInterfaceProfesor {
 	}
 
 	@Override
-	public Producto insertarProducto(Producto producto) {
+	public Producto insertar(Producto producto) {
 		Long id = ++idUltimo;
 		
 		producto.setId(id);
@@ -41,14 +41,14 @@ public class DaoProductoTreeMap implements ProductoInterfaceProfesor {
 	}
 
 	@Override
-	public Producto modificarProducto(Producto producto) {
+	public Producto modificar(Producto producto) {
 		PRODUCTOS.put(producto.getId(), producto);
 		
 		return producto;
 	}
 
 	@Override
-	public void eliminarProducto(Long id) {
+	public void borrar(Long id) {
 		PRODUCTOS.remove(id);
 	}
 

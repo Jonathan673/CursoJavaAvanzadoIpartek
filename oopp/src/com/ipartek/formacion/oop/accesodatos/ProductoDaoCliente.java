@@ -24,7 +24,7 @@ public class ProductoDaoCliente implements ProductoInterfaceCliente {
 //	private static final String SQL_DELETE = "DELETE FROM clientes WHERE id = ?";
 
 	//mapeador
-	static class MapeadorCliente implements Mapeador<Cliente> {
+	static class MapeadorCliente implements MapeadorSelect<Cliente> {
 
 		@Override
 		public Cliente mapear(ResultSet rs) throws SQLException {
@@ -44,19 +44,19 @@ public class ProductoDaoCliente implements ProductoInterfaceCliente {
 	}
 
 	@Override
-	public Cliente insertarProducto(Cliente cliente) {
+	public Cliente insertar(Cliente cliente) {
 		cliente.setId(JDBC.ejecutarCambio(SQL_INSERT, cliente.getNombre(), cliente.getApellidos(), cliente.getNif()).get());
 		return cliente;
 	}
 
 	@Override
-	public Cliente modificarProducto(Cliente cliente) {
+	public Cliente modificar(Cliente cliente) {
 		JDBC.ejecutarCambio(SQL_UPDATE, cliente.getNombre(), cliente.getApellidos(), cliente.getNif());
 		return cliente;
 	}
 
 	@Override
-	public void eliminarProducto(Long id) {
+	public void borrar(Long id) {
 		JDBC.ejecutarCambio(SQL_DELETE, id);
 	}
 }
