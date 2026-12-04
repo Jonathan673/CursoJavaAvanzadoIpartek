@@ -1,11 +1,7 @@
 package com.ipartek.formacion.oop.presentacion.consola;
 
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 import com.ipartek.formacion.oop.accesodatos.ProductoDao;
 import com.ipartek.formacion.oop.pojos.Producto;

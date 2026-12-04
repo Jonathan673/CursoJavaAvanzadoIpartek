@@ -1,0 +1,52 @@
+<%@page import="java.math.BigDecimal"%>
+<%@page import="java.util.Optional"%>
+<%@page import="com.ipartek.formacion.oop.pojos.Producto"%>
+<%@page import="com.ipartek.formacion.fabrica.Fabrica"%>
+<%@page
+	import="com.ipartek.formacion.oop.accesodatos.ProductoDaoProfesor"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%
+ProductoDaoProfesor dao = Fabrica.fabricar("dao.producto");
+String sId = request.getParameter("id");
+Long id = sId == null || sId.isBlank() ? null : Long.parseLong(sId);
+
+//insertar
+if ("POST".equals(request.getMethod())) {
+	String nombre = request.getParameter("nombre");
+	String sPrecio = request.getParameter("precio");
+	BigDecimal precio = new BigDecimal(sPrecio);
+	//el id lo pongo directamente porque de todas formas si no lo trae lo pone null
+	Producto producto = new Producto(id, nombre, precio);
+
+	if (id == null) {
+		dao.insertar(producto);
+
+	} else {
+		dao.modificar(producto);
+	}
+	response.sendRedirect("productos-listado.jsp");
+	return;
+}
+
+Optional<Producto> p = dao.obtenerPorId(id);
+%>
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Formulario de productos</title>
+</head>
+<body>
+	<form action="productos-formulario.jsp" method="post">
+		<input name="id" value="<%=p.isPresent() ? p.get().getId() : ""%>"
+			readonly type="hidden"> <input name="nombre"
+			placeholder="Nombre"
+			value="<%=p.isPresent() ? p.get().getNombre() : ""%>"> <input
+			name="precio" placeholder="Precio"
+			value="<%=p.isPresent() ? p.get().getPrecio() : ""%>">
+		<button type="submit">Guardar</button>
+	</form>
+</body>
+</html>

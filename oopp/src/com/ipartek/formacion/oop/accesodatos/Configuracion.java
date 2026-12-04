@@ -7,6 +7,7 @@ import com.ipartek.formacion.oop.exceptions.AccesoDatosException;
 import com.ipartek.formacion.oop.interfaces.ProductoInterfaceCliente;
 
 public class Configuracion {
+	private static final String DRIVER;
 	private static final String PASS;
 	private static final String USER;
 	private static final String URL;
@@ -26,11 +27,12 @@ public class Configuracion {
 	static {
 		try {
 			PROPS.load(Configuracion.class.getClassLoader().getResourceAsStream("oop.properties"));
+			DRIVER = PROPS.getProperty("dao.driver");
 			URL = PROPS.getProperty("dao.url");
 			USER = PROPS.getProperty("dao.user");
 			PASS = PROPS.getProperty("dao.pass");
 			
-			JDBC = new JDBCHelper(URL, USER, PASS);
+			JDBC = new JDBCHelper(DRIVER, URL, USER, PASS);
 
 			//CONSULTAS
 			SQL_SELECT = PROPS.getProperty("SQL_SELECT");			

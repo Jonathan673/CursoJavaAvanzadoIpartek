@@ -1,9 +1,8 @@
 package com.ipartek.formacion.oop.presentacion.consola;
 
-import java.math.BigDecimal;
 import java.sql.SQLException;
 
-import com.ipartek.formacion.oop.accesodatos.ProductoDaoProfesor;
+import com.ipartek.formacion.fabrica.Fabrica;
 import com.ipartek.formacion.oop.interfaces.ProductoInterfaceProfesor;
 import com.ipartek.formacion.oop.pojos.Producto;
 
@@ -11,17 +10,17 @@ public class ProductoConsolaProfesor {
 
 	public static void main(String[] args) throws SQLException {
 //		ProductoInterfaceProfesor dao = new DaoProductoTreeMap();
-		ProductoInterfaceProfesor dao = new ProductoDaoProfesor();
+		ProductoInterfaceProfesor dao = Fabrica.fabricar("dao.producto");
 		
 		
 //		System.out.println(dao.insertarProducto(new Producto("mesa",new BigDecimal("1234.5"))));
 //		dao.insertar(new Producto("mesa656",new BigDecimal("1234.5")));
-		dao.modificar(new Producto(48L,"nuevokl2",new BigDecimal("1234.5")));
-		try {
-			dao.borrar(26L);
-		} catch (Exception e) {
-			System.out.println("No existe ese usuario para borrarlo");
-		}
+//		dao.modificar(new Producto(48L,"nuevokl2",new BigDecimal("1234.5")));
+//		try {
+//			dao.borrar(26L);
+//		} catch (Exception e) {
+//			System.out.println("No existe ese usuario para borrarlo");
+//		}
 		
 		for(Producto producto:dao.obtenerTodos()) {
 			System.out.println(producto);

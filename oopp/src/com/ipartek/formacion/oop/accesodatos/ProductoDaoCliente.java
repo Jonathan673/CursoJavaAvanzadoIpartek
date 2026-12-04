@@ -12,16 +12,20 @@ import com.ipartek.formacion.oop.pojos.Cliente;
 //source override implement methods
 public class ProductoDaoCliente implements ProductoInterfaceCliente {
 
-//	private static final String SQL_SELECT = "SELECT id, nombre, apellidos, nif FROM clientes";
-//	private static final String SQL_SELECT_ID = "SELECT id, nombre, apellidos, nif FROM clientes WHERE id = ? ";
-//	private static final String SQL_INSERT = "INSERT INTO clientes (nombre, apellidos, nif) VALUES(?,?,?)";
-//	private static final String SQL_UPDATE = "UPDATE clientes SET nombre=?, apellidos=?, nif=? WHERE id = ?";
-//	private static final String SQL_DELETE = "DELETE FROM clientes WHERE id = ?";
-//	private static final String SQL_SELECT = "SELECT id, nombre, apellidos, nif FROM clientes";
-//	private static final String SQL_SELECT_ID = "SELECT id, nombre, apellidos, nif FROM clientes WHERE id = ? ";
-//	private static final String SQL_INSERT = "INSERT INTO clientes (nombre, apellidos, nif) VALUES(?,?,?)";
-//	private static final String SQL_UPDATE = "UPDATE clientes SET nombre=?, apellidos=?, nif=? WHERE id = ?";
-//	private static final String SQL_DELETE = "DELETE FROM clientes WHERE id = ?";
+	private static final String SQL_SELECT = "SELECT id, nombre, apellidos, nif FROM clientes";
+	private static final String SQL_SELECT_ID = SQL_SELECT + " WHERE id=?";
+	private static final String SQL_INSERT = """
+			INSERT INTO clientes
+			(nombre, apellidos, nif)
+			VALUES
+			(?,?,?)
+			""";
+	private static final String SQL_UPDATE = """
+			UPDATE clientes
+			SET nombre=?,apellidos=?,nif=?
+			WHERE id=?
+			""";
+	private static final String SQL_DELETE = "DELETE FROM clientes WHERE id=?";
 
 	//mapeador
 	static class MapeadorCliente implements MapeadorSelect<Cliente> {
@@ -51,7 +55,7 @@ public class ProductoDaoCliente implements ProductoInterfaceCliente {
 
 	@Override
 	public Cliente modificar(Cliente cliente) {
-		JDBC.ejecutarCambio(SQL_UPDATE, cliente.getNombre(), cliente.getApellidos(), cliente.getNif());
+		JDBC.ejecutarCambio(SQL_UPDATE, cliente.getNombre(), cliente.getApellidos(), cliente.getNif(), cliente.getId());
 		return cliente;
 	}
 

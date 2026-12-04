@@ -10,11 +10,11 @@ import com.interfaces.DaoProductoInterface;
 import com.pojos.Producto;
 
 public class DaoProductosImplementacion implements DaoProductoInterface{
-//	private static final String SQL_SELECT = "SELECT id, nombre, precio FROM productos";
-//	private static final String SQL_SELECT_ID = "SELECT id, nombre, precio FROM productos WHERE id = ? ";
-//	private static final String SQL_INSERT = "INSERT INTO productos (nombre, precio) VALUES(?,?)";
-//	private static final String SQL_UPDATE = "UPDATE productos SET nombre=?, precio=? WHERE id = ?";
-//	private static final String SQL_DELETE = "DELETE FROM productos WHERE id = ?";
+	private static final String SQL_SELECT = "SELECT id, nombre, precio FROM productos";
+	private static final String SQL_SELECT_ID = "SELECT id, nombre, precio FROM productos WHERE id = ? ";
+	private static final String SQL_INSERT = "INSERT INTO productos (nombre, precio) VALUES(?,?)";
+	private static final String SQL_UPDATE = "UPDATE productos SET nombre=?, precio=? WHERE id = ?";
+	private static final String SQL_DELETE = "DELETE FROM productos WHERE id = ?";
 	
 	//mapeador
 	static class MapeadorProducto implements Mapeador<Producto> {

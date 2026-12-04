@@ -19,11 +19,16 @@ public class JDBCHelper {
 	private Connection con;
 	private PreparedStatement pst;
 
-	public JDBCHelper(String url, String user, String pass) {
+	public JDBCHelper(String jdbcDriver, String url, String user, String pass) {
 		super();
 		this.url = url;
 		this.user = user;
 		this.pass = pass;
+		try {
+			Class.forName(jdbcDriver);
+		} catch (ClassNotFoundException e) {
+			throw new AccesoDatosException("No se ha podido cargar el Driver ", e);
+		}
 	}
 
 	public PreparedStatement crearPreparedStatement(String sql) {
