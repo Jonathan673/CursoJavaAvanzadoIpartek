@@ -1,12 +1,7 @@
-<%@page import="com.ipartek.formacion.oop.pojos.Cliente"%>
-<%@page import="com.ipartek.formacion.oop.pojos.Producto"%>
-<%@page
-	import="com.ipartek.formacion.oop.accesodatos.ProductoDaoProfesor"%>
-<%@page import="com.ipartek.formacion.fabrica.Fabrica"%>
-<%@page
-	import="com.ipartek.formacion.oop.accesodatos.ProductoDaoCliente"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+
+<%@ taglib uri="jakarta.tags.core" prefix="c"%>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -25,23 +20,18 @@
 			</tr>
 		</thead>
 		<tbody>
-			<%
-			@SuppressWarnings("unchecked")
-			Iterable<Cliente> clientes = (Iterable<Cliente>) request.getAttribute("clientes");
-			for (Cliente c : clientes) {
-			%>
-			<tr>
-				<td><%=c.getId()%></td>
-				<td><%=c.getNombre()%></td>
-				<td><%=c.getApellidos()%></td>
-				<td><%=c.getNif()%></td>
-				<td><a href="clientes/formulario?id=<%=c.getId()%>">Editar</a></td>
-				<td><a
-					href="clientes/borrar?id=<%=c.getId()%>">Borrar</a></td>
-			</tr>
-			<%
-			}
-			%>
+
+			<c:forEach items="${clientes}" var="c">
+				<tr>
+					<td>${c.id}</td>
+					<td>${c.nombre}</td>
+					<td>${c.apellidos}</td>
+					<td>${c.nif}</td>
+					<td><a href="clientes/formulario?id=${c.id}">Editar</a></td>
+					<td><a href="clientes/borrar?id=${c.id}">Borrar</a></td>
+				</tr>
+			</c:forEach>
+
 		</tbody>
 		<tfoot>
 			<tr>
