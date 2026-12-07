@@ -8,6 +8,16 @@
 	<packaging>war</packaging>
 	<name>Ejemplo básico de programación web con maven</name>
 	<description>Uso de mvc con servlets, jsp y mas</description>
+
+	<dependencies>
+		<dependency>
+		<groupId>com.ipartek.formacion</groupId>
+		<artifactId>oop</artifactId>
+		<version>0.0.1-SNAPSHOT</version>
+		</dependency>
+	</dependencies>
+
+
 	<build>
 		<plugins>
 			<plugin>
