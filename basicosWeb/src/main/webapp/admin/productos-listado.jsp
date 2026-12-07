@@ -6,7 +6,9 @@
 	import="com.ipartek.formacion.oop.accesodatos.ProductoDaoCliente"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-
+<%@ taglib uri="jakarta.tags.core" prefix="c"%>
+<%@ taglib uri="jakarta.tags.fmt" prefix="fmt" %>
+<fmt:setLocale value="es_ES"/>
 <%
 ProductoDaoProfesor dao = Fabrica.fabricar("dao.producto");
 String opcion = request.getParameter("opcion");
@@ -19,6 +21,8 @@ if (opcion != null) {
 		break;
 	}
 }
+
+request.setAttribute("productos", dao.obtenerTodos());
 %>
 <!DOCTYPE html>
 <html lang="es">
@@ -37,19 +41,15 @@ if (opcion != null) {
 			</tr>
 		</thead>
 		<tbody>
-			<%
-			for (Producto p : dao.obtenerTodos()) {
-			%>
-			<tr>
-				<td><%=p.getId()%></td>
-				<td><%=p.getNombre()%></td>
-				<td><%=p.getPrecio()%></td>
-				<td><a href="productos-formulario.jsp?id=<%=p.getId()%>">Editar</a></td>
-				<td><a href="productos-listado.jsp?opcion=borrar&id=<%=p.getId()%>">Borrar</a></td>
-			</tr>
-			<%
-			}
-			%>
+			<c:forEach items="${productos}" var="p">
+				<tr>
+					<td>${p.id}</td>
+					<td>${p.nombre}</td>
+					<td><fmt:formatNumber type="currency" value="${p.precio}" /></td>
+					<td><a href="productos-formulario.jsp?id=${p.id}">Editar</a></td>
+					<td><a href="productos-listado.jsp?opcion=borrar&id=${p.id}">Borrar</a></td>
+				</tr>
+			</c:forEach>
 		</tbody>
 		<tfoot>
 			<tr>
