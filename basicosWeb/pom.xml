@@ -11,12 +11,11 @@
 
 	<dependencies>
 		<dependency>
-		<groupId>com.ipartek.formacion</groupId>
-		<artifactId>oop</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
+			<groupId>com.ipartek.formacion</groupId>
+			<artifactId>oop</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
-
 
 	<build>
 		<plugins>
