@@ -6,6 +6,7 @@
 	import="com.ipartek.formacion.oop.accesodatos.ProductoDaoProfesor"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
+<%@ include file="/WEB-INF/includes/cabecera.jsp"%>
 <%
 ProductoDaoProfesor dao = Fabrica.fabricar("dao.producto");
 String sId = request.getParameter("id");
@@ -39,7 +40,7 @@ Optional<Producto> p = dao.obtenerPorId(id);
 <title>Formulario de productos</title>
 </head>
 <body>
-	<form action="productos-formulario.jsp" method="post">
+	<form action="admin/productos-formulario.jsp" method="post">
 		<input name="id" value="<%=p.isPresent() ? p.get().getId() : ""%>"
 			readonly type="hidden"> <input name="nombre"
 			placeholder="Nombre"

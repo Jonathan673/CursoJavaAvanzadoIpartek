@@ -30,6 +30,6 @@ public class ClientesListadoServlet extends HttpServlet {
 		//crear modelo para la siguiente vista (le paso la lista por la request)
 		request.setAttribute("clientes", clientes);
 		//mostrar la siguiente vista (le estoy pasando las cosas a la jsp)
-		request.getRequestDispatcher("/admin/clientes-listado.jsp").forward(request, response);
+		request.getRequestDispatcher("clientes-listado.jsp").forward(request, response);
 	}
 }
