@@ -1,0 +1,10 @@
+com\formacion\bibliotecas\accesodatos\Identificable.class
+com\formacion\bibliotecas\accesodatos\Configuracion.class
+com\formacion\bibliotecas\accesodatos\MapeadorCambio.class
+com\formacion\bibliotecas\interfaces\DaoInterface.class
+com\formacion\bibliotecas\exceptions\FabricaException.class
+com\formacion\bibliotecas\accesodatos\JdbcDao.class
+com\formacion\bibliotecas\accesodatos\MapeadorSelect.class
+com\formacion\bibliotecas\accesodatos\JDBCHelper.class
+com\formacion\bibliotecas\exceptions\AccesoDatosException.class
+com\formacion\bibliotecas\fabrica\Fabrica.class
