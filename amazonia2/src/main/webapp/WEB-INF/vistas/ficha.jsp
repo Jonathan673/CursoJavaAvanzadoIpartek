@@ -1,16 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
-<%@ taglib uri="jakarta.tags.core" prefix="c"%>
-<%@ taglib uri="jakarta.tags.fmt" prefix="fmt"%>
-<fmt:setLocale value="es_ES" />
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Ficha de ${producto.nombre}</title>
-</head>
-<body>
-	<h1>Amazonia2</h1>
+<%@ include file="/WEB-INF/vistas/includes/cabecera.jsp"%>
 
 	<c:if test="${producto != null}">
 		<h2>Ficha de ${producto.nombre}</h2>
@@ -26,5 +16,4 @@
 	<c:if test="${producto == null}">
 		<h2>No hay nada</h2>
 	</c:if>
-</body>
-</html>
+<%@ include file="/WEB-INF/vistas/includes/pie.jsp"%>
