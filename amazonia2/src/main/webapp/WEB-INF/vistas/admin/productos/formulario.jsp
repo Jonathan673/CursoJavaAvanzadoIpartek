@@ -6,6 +6,8 @@
 <h1>formulario</h1>
 
 <form action="admin/productos/formulario" method="post">
+
+	<input type="hidden" name="id" value="${producto.id}">
 	<input name="nombre" value="${producto.nombre}" placeholder="Nombre">
 	<input name="precio" value="${producto.precio}" placeholder="Precio">
 
