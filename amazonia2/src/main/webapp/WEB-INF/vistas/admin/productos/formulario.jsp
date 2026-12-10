@@ -5,12 +5,12 @@
 
 <h1>formulario</h1>
 
-<form>
-<input value="${producto.nombre}" placeholder="Nombre">
-<input value="${producto.precio}" placeholder="Precio">
+<form action="admin/productos/formulario" method="post">
+	<input name="nombre" value="${producto.nombre}" placeholder="Nombre">
+	<input name="precio" value="${producto.precio}" placeholder="Precio">
 
-<button>Guardar</button>
+	<button>Guardar</button>
 
 </form>
 
-<%@ include file="/WEB-INF/vistas/includes/pie.jsp" %>
+<%@ include file="/WEB-INF/vistas/includes/pie.jsp"%>
