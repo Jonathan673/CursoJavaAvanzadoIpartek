@@ -1,12 +1,8 @@
 package com.ipartek.formacion.amazonia2.presentacion.controladores;
 
 import java.io.IOException;
-import java.util.Optional;
 
-import com.ipartek.formacion.amazonia2.bibliotecas.fabrica.Fabrica;
-import com.ipartek.formacion.amazonia2.interfaces.DaoProducto;
 import com.ipartek.formacion.amazonia2.modelos.Carrito;
-import com.ipartek.formacion.amazonia2.modelos.Producto;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
