@@ -10,4 +10,5 @@
 					value="${p.precio}" /><a href="ficha?id=${p.id}">Ver ficha</a></li>
 		</c:forEach>
 	</ul>
+	
 <%@ include file="/WEB-INF/vistas/includes/pie.jsp"%>

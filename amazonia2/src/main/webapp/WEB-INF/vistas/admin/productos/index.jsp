@@ -20,7 +20,7 @@
 				<td>${p.id}</td>
 				<td>${p.nombre}</td>
 				<td><fmt:formatNumber type="currency" value="${p.precio}" /></td>
-				<td><a href="admin/productos/formulario">Editar</a></td>
+				<td><a href="admin/productos/formulario?id=${p.id}">Editar</a></td>
 				<td><a href="admin/productos/borrar?id=${p.id}">Borrar</a></td>
 			</tr>
 		</c:forEach>

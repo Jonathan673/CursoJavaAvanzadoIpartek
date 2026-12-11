@@ -19,14 +19,20 @@ public class AdminProductosFormularioControllerServlet extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+		//recibimos la info
 		String sId = request.getParameter("id");
+		//convertimos los dato que sean necesairos
 		Long id = sId == null ? null : Long.parseLong(sId);
+		//crear modelos de datos
+		//ejecutar la logica de megocio
 		if (id != null) {
 
 			DaoProducto dao = Fabrica.fabricar("dao.producto");
 			Producto producto = dao.obtenerPorId(id).orElse(null);
+			//crear modelo para la siguiente vista
 			request.setAttribute("producto", producto);
 		}
+		//mostrar la siguiente vista
 		request.getRequestDispatcher("/WEB-INF/vistas/admin/productos/formulario.jsp").forward(request, response);
 	}
 
@@ -44,10 +50,10 @@ public class AdminProductosFormularioControllerServlet extends HttpServlet {
 		Producto producto = new Producto(id, nombre, precio);
 		// ejecutar la logica de negocio
 		DaoProducto dao = Fabrica.fabricar("dao.producto");
-		if (id != null) {
-			dao.modificar(producto);
-		} else {
+		if (id == null) {
 			dao.insertar(producto);
+		} else {
+			dao.modificar(producto);
 		}
 		// Crear modelo para la siguiente vista
 		// mostrar la siguiente vista

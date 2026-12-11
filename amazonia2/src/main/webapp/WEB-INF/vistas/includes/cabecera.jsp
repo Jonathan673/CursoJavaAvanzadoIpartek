@@ -7,13 +7,30 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<base href="${pageContext.request.contextPath}/"/>
 <title>Amazonia</title>
+<base href="${pageContext.request.contextPath}/" />
+<link rel="stylesheet" href="css/amazonia.css">
 </head>
 <body>
-
 	<h1>Amazonia</h1>
+	<c:if test="${sessionScope.usuario != null}">
+		<h2>Hola ${sessionScope.usuario.email}</h2>
+	</c:if>
 	<ul>
-		<li><a href="">Principal</a></li>
-		<li><a href="admin/productos">Lista</a></li>
+		<li><a href="index">Principal</a></li>
+		<c:if test="${sessionScope.usuario == null}">
+			<li><a href="index">Registrarse</a></li>
+		</c:if>
+		<c:if test="${sessionScope.usuario != null}">
+			<li><a href="admin/productos">Lista productos</a></li>
+		</c:if>
+		<li><a href="carrito">Carrito</a></li>
+		<c:choose>
+			<c:when test="${sessionScope.usuario == null}">
+				<li><a href="login">Log In</a></li>
+			</c:when>
+			<c:otherwise>
+				<li><a href="logout">Log Out</a></li>
+			</c:otherwise>
+		</c:choose>
 	</ul>
