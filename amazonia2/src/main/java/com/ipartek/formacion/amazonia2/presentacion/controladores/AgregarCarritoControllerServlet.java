@@ -37,10 +37,12 @@ public class AgregarCarritoControllerServlet extends HttpServlet {
 		Optional<Producto> producto = dao.obtenerPorId(id);
 
 		// Crear modelo para la siguiente vista
-		if (carrito == null) {
-			carrito = new Carrito();
-			session.setAttribute("carrito", carrito);
-		}
+		// gracias al listener creado, estas líneas no son necesarias porque ya sabemos
+		// que el carrito esta creado.
+//		if (carrito == null) {
+//			carrito = new Carrito();
+//			session.setAttribute("carrito", carrito);
+//		}
 
 		carrito.agregarLinea(producto.get(), 1);
 
