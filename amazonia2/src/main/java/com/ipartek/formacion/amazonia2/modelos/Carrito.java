@@ -115,6 +115,14 @@ public class Carrito {
 		}
 	}
 
+	public void setCantidad(Long idProducto, Integer cantidad) {
+		if (lineas.containsKey(idProducto)) {
+			Linea linea = lineas.get(idProducto);
+			linea.setCantidad(cantidad);
+		}
+	}
+
+	
 	public void agregarLinea(Producto producto, int cantidad) {
 		if (lineas.containsKey(producto.getId())) {
 			Linea linea = lineas.get(producto.getId());
@@ -123,16 +131,17 @@ public class Carrito {
 			lineas.put(producto.getId(), new Linea(producto, cantidad));
 		}
 	}
-
-	public void quitarLinea(Producto producto, int cantidad) {
-		Linea linea = lineas.get(producto.getId());
-		if (linea.getCantidad() > 0) {
-			// la cantidad es lo que le entra, en el servet
-			linea.setCantidad(linea.getCantidad() - cantidad);
-		} // aqui igual podemos quitar la linea
-		if (linea.getCantidad() <= 0) {
+//ahora que tenemos contador, puedo hacer que esto elimine la linea
+//	public void quitarLinea(Producto producto, int cantidad) {
+	public void quitarLinea(Producto producto) {
+//		Linea linea = lineas.get(producto.getId());
+//		if (linea.getCantidad() > 0) {
+//			// la cantidad es lo que le entra, en el servet
+//			linea.setCantidad(linea.getCantidad() - cantidad);
+//		} // aqui igual podemos quitar la linea
+//		if (linea.getCantidad() <= 0) {
 			lineas.remove(producto.getId());
-		}
+//		}
 	}
 
 	public void vaciarCarrito() {

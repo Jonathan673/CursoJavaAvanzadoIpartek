@@ -12,7 +12,15 @@
 			<fmt:formatNumber type="currency" value="${producto.precio}" />
 		</dd>
 	</dl>
-	<a href="carrito/agregar?id=${producto.id}">Agregar al carrito</a>
+	<form action="carrito/agregar">
+		<input type="hidden" name="id" value="${producto.id}">
+		
+		<a href="ficha?id=${producto.id}&cantidad=${cantidad-1}">-</a>
+		<input name="cantidad" value="${cantidad}">
+		<a href="ficha?id=${producto.id}&cantidad=${cantidad+1}">+</a>
+		
+		<button>Agregar al carrito</button>
+	</form>
 </c:if>
 <c:if test="${producto == null}">
 	<h2>No hay nada</h2>

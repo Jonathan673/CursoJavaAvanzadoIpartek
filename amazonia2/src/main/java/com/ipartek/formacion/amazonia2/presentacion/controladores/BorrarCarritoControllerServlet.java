@@ -37,7 +37,9 @@ public class BorrarCarritoControllerServlet extends HttpServlet {
 			DaoProducto dao = Fabrica.fabricar("dao.producto");
 			Optional<Producto> producto = dao.obtenerPorId(id);
 
-			carrito.quitarLinea(producto.get(), 1);
+//			carrito.quitarLinea(producto.get(), 1);
+			
+			carrito.quitarLinea(producto.get());
 		}
 
 		// Mostrar la siguiente vista

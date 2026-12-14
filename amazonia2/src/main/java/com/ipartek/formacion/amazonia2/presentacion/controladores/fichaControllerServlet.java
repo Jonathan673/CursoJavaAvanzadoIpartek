@@ -20,10 +20,13 @@ public class fichaControllerServlet extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		String sId = request.getParameter("id");
+		String sCantidad = request.getParameter("cantidad");
 		Long id = Long.parseLong(sId);
+		Integer cantidad = sCantidad == null? 1:  Integer.parseInt(sCantidad);
 		DaoProducto dao = Fabrica.fabricar("dao.producto");
 		Optional<Producto>producto = dao.obtenerPorId(id);
 		request.setAttribute("producto", producto.orElse(null));
+		request.setAttribute("cantidad", cantidad);
 		request.getRequestDispatcher("/WEB-INF/vistas/ficha.jsp").forward(request, response);
 	}
 
