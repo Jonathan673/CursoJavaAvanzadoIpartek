@@ -1,5 +1,6 @@
 package com.ipartek.formacion.amazonia2.bibliotecas.controladores;
 
+import java.math.BigDecimal;
 import java.util.Map;
 
 public record ControladorFrontalParametros(Map<String, String[]> parametros, Map<String, Object> sesionEntrada,
@@ -16,7 +17,7 @@ public record ControladorFrontalParametros(Map<String, String[]> parametros, Map
 	
 	public Long getParametroLong(String clave) {
 		String parametro = getParametro(clave);
-		return parametro == null ? null : Long.parseLong(parametro);
+		return parametro == null || parametro.isBlank() ? null : Long.parseLong(parametro);
 	}
 
 	public Integer getParametroInteger(String clave) {
@@ -27,5 +28,9 @@ public record ControladorFrontalParametros(Map<String, String[]> parametros, Map
 	public Integer getParametroInteger(String clave, Integer valorPorDefecto) {
 		String parametro = getParametro(clave);
 		return parametro == null ? valorPorDefecto : Integer.parseInt(parametro);
+	}
+	public BigDecimal getParametroBigDecimal(String clave) {
+		String parametro = getParametro(clave);
+		return parametro == null ? null : new BigDecimal(parametro);
 	}
 }

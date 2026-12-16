@@ -55,9 +55,16 @@ public class ControladorFrontalServlet extends HttpServlet {
 					System.out.println("Ruta: " + ruta);
 
 					Class<?> clase = Class.forName(infoClase.getName());
-					Method metodo = clase.getMethod(infoMetodo.getName(), ControladorFrontalParametros.class);
+					try {
+						Method metodo = clase.getMethod(infoMetodo.getName(), ControladorFrontalParametros.class);
 
-					rutados.put(metodoHttp.getValueName() + ruta, metodo);
+						rutados.put(metodoHttp.getValueName() + ruta, metodo);
+					} catch (NoSuchMethodException e) {
+						throw new ControladorFrontalException(String.format(
+								"Error al buscar el método %S con los argumentos "
+								+ "de ControladorFrontalParametros",
+								infoMetodo.getName()));
+					}
 				}
 			}
 
@@ -98,6 +105,13 @@ public class ControladorFrontalServlet extends HttpServlet {
 
 		// Ejecutar la lógica de negocio
 		Method metodo = rutados.get(metodoHttp + pathInfo);
+
+		if (metodo == null) {
+			// con String.format, podemos hacer los mensajes esos con %s, evitamos
+			// concatenaciones
+			throw new ControladorFrontalException(
+					String.format("No esta mapeada el metodo %s para la ruta %s", metodoHttp, pathInfo));
+		}
 
 		String ruta;
 		try {
