@@ -16,32 +16,22 @@ public class AdminProductoAccion {
 		DaoProducto dao = Fabrica.fabricar("dao.producto");
 //		cfp.modeloSalida().put("productos", dao.obtenerTodos());
 		Iterable<Producto> productos = dao.obtenerTodos();
-		
 		cfp.modeloSalida().put("productos", productos);
-		
 		return "admin/productos/index";
 	}
 	
 	@Ruta("/admin/productos/borrar")
 	public String borrar(ControladorFrontalParametros cfp) {
-//		DaoProducto dao = Fabrica.fabricar("dao.producto");
-//		cfp.modeloSalida().put("productos", dao.obtenerTodos());
-		
-//		Producto producto = (Producto) cfp.sesionEntrada().get("producto");
-		
 		Long id = cfp.getParametroLong("id");
-		
 		if (id != null) {
 			DaoProducto dao = Fabrica.fabricar("dao.producto");
 			dao.borrar(id);
 		}
-		
 		return "redirect:/admin/productos";
-//		return "redirect:/admin/productos/index";
 	}
+	
 	@Ruta("/admin/productos/formulario")
 	public String formulario(ControladorFrontalParametros cfp) {
-		
 		Long id = cfp.getParametroLong("id");
 		if (id != null) {
 			DaoProducto dao = Fabrica.fabricar("dao.producto");
@@ -50,26 +40,19 @@ public class AdminProductoAccion {
 		}
 		
 		return "/admin/productos/formulario";
-//		return "redirect:/admin/productos/index";
 	}
 	@Ruta(value="/admin/productos/formulario", metodo = TipoMetodo.POST)
 	public String formularioPost(ControladorFrontalParametros cfp) {
-		
 		Long id = cfp.getParametroLong("id");
 		String nombre = cfp.getParametro("nombre");
 		BigDecimal precio = cfp.getParametroBigDecimal("precio");
-		
 		Producto producto = new Producto(id,nombre, precio);
-		
-		
 		DaoProducto dao = Fabrica.fabricar("dao.producto");
 		if (id != null) {
 			dao.modificar(producto);
 		}else {
 			dao.insertar(producto);			
 		}
-		
 		return "redirect:/admin/productos";
-//		return "redirect:/admin/productos/index";
 	}
 }
