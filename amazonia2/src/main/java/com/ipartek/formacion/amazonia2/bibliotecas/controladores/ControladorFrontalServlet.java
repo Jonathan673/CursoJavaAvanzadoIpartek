@@ -24,6 +24,8 @@ import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/cf/*")
 public class ControladorFrontalServlet extends HttpServlet {
+	public static final String COMANDO = "@comando";
+
 	private static final long serialVersionUID = 2699117027534775255L;
 
 	private Map<String, Method> rutados = new HashMap<>();
@@ -61,8 +63,7 @@ public class ControladorFrontalServlet extends HttpServlet {
 						rutados.put(metodoHttp.getValueName() + ruta, metodo);
 					} catch (NoSuchMethodException e) {
 						throw new ControladorFrontalException(String.format(
-								"Error al buscar el método %S con los argumentos "
-								+ "de ControladorFrontalParametros",
+								"Error al buscar el método %S con los argumentos " + "de ControladorFrontalParametros",
 								infoMetodo.getName()));
 					}
 				}
@@ -85,6 +86,12 @@ public class ControladorFrontalServlet extends HttpServlet {
 		Enumeration<String> claves = session.getAttributeNames();
 
 		String pathInfo = request.getPathInfo() == null ? "/" : request.getPathInfo();
+//
+//		if("/logout".equals(pathInfo)) {
+//			session.invalidate();
+//			response.sendRedirect(request.getContextPath()+"/cf/");
+//			return;
+//		}
 
 		// Convertir los datos que lo necesiten
 		Map<String, Object> sesion = new HashMap<>();
@@ -122,6 +129,14 @@ public class ControladorFrontalServlet extends HttpServlet {
 		} catch (Exception e) {
 			throw new ControladorFrontalException("Ha habido un problema al buscar la acción /" + pathInfo
 					+ " dando como resultado el método " + metodo, e);
+		}
+//invalidamos la sesion  cuando le damos a cerrar sesion
+		if (sesionSalida.containsKey(COMANDO)) {
+			switch (sesionSalida.get(COMANDO).toString()) {
+			case "logout" -> session.invalidate();
+			default -> throw new ControladorFrontalException("Error al invalidar la sesion");
+			}
+			sesionSalida.remove(COMANDO);
 		}
 
 		// Crear modelo para la siguiente vista

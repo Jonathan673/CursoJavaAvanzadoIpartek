@@ -41,10 +41,4 @@ public class LoginAccion {
 
 	}
 	
-	@Ruta("/logout")
-	public String logout(ControladorFrontalParametros cfp) {
-		cfp.sesionSalida().put("usuario", null);
-//		return "login";
-		return "redirect:/";
-	}
 }
