@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 
-@WebServlet("/admin/productos")
+//@WebServlet("/admin/productos")
 public class AdminProductosControllerServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        

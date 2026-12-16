@@ -2,14 +2,19 @@ package com.ipartek.formacion.amazonia2.bibliotecas.controladores;
 
 import java.io.IOException;
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Properties;
 
 import com.ipartek.formacion.amazonia2.bibliotecas.exceptions.ControladorFrontalException;
 
+import io.github.classgraph.AnnotationEnumValue;
+import io.github.classgraph.ClassGraph;
+import io.github.classgraph.ClassInfo;
+import io.github.classgraph.MethodInfo;
+import io.github.classgraph.ScanResult;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -21,13 +26,46 @@ import jakarta.servlet.http.HttpSession;
 public class ControladorFrontalServlet extends HttpServlet {
 	private static final long serialVersionUID = 2699117027534775255L;
 
-	private Properties props = new Properties();
+	private Map<String, Method> rutados = new HashMap<>();
 
 	public ControladorFrontalServlet() {
-		try {
-			props.load(ControladorFrontalServlet.class.getClassLoader().getResourceAsStream("app.properties"));
-		} catch (IOException e) {
-			throw new ControladorFrontalException("No se ha podido cargar la configuración", e);
+		try (ScanResult scan = new ClassGraph()
+		// @formatter:off
+				.enableClasspath()
+				.enableClassInfo()
+				.enableMethodInfo()
+				.enableAnnotationInfo()
+				.scan()) {
+			// @formatter:on
+
+			for (ClassInfo infoClase : scan.getClassesWithMethodAnnotation(Ruta.class.getName())) {
+
+				System.out.println("Clase: " + infoClase.getName());
+
+				for (MethodInfo infoMetodo : infoClase.getMethodInfoWithAnnotation(Ruta.class.getName())) {
+
+					System.out.println("Método: " + infoMetodo.getName());
+
+					String ruta = infoMetodo.getDirectAnnotationInfo(Ruta.class).getParameterValues().get("value")
+							.getValue().toString();
+
+					AnnotationEnumValue metodoHttp = (AnnotationEnumValue) infoMetodo
+							.getDirectAnnotationInfo(Ruta.class).getParameterValues().get("metodo").getValue();
+
+					System.out.println("Ruta: " + ruta);
+
+					Class<?> clase = Class.forName(infoClase.getName());
+					Method metodo = clase.getMethod(infoMetodo.getName(), ControladorFrontalParametros.class);
+
+					rutados.put(metodoHttp.getValueName() + ruta, metodo);
+				}
+			}
+
+		} catch (Exception e) {
+			throw new ControladorFrontalException("Error al buscar las rutas", e);
+		}
+		for (Entry<String, Method> par : rutados.entrySet()) {
+			System.out.printf("%s\t%s\n", par.getKey(), par.getValue());
 		}
 	}
 
@@ -35,6 +73,7 @@ public class ControladorFrontalServlet extends HttpServlet {
 	protected void service(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
 		// Recoger la información de la petición
+		String metodoHttp = request.getMethod();
 		HttpSession session = request.getSession();
 		Enumeration<String> claves = session.getAttributeNames();
 
@@ -58,30 +97,41 @@ public class ControladorFrontalServlet extends HttpServlet {
 				sesionSalida);
 
 		// Ejecutar la lógica de negocio
-		String accionTexto = props.getProperty(pathInfo);
+		Method metodo = rutados.get(metodoHttp + pathInfo);
 
-		Accion accion;
+		String ruta;
 		try {
-			Class<?> clase = Class.forName(accionTexto);
+			Class<?> clase = metodo.getDeclaringClass();
 			Constructor<?> constructor = clase.getDeclaredConstructor();
-			accion = (Accion) constructor.newInstance();
+			Object objeto = constructor.newInstance();
+			ruta = (String) metodo.invoke(objeto, cfp);
 		} catch (Exception e) {
 			throw new ControladorFrontalException("Ha habido un problema al buscar la acción /" + pathInfo
-					+ " dando como resultado la clase " + accionTexto, e);
+					+ " dando como resultado el método " + metodo, e);
 		}
-
-		String rutaJsp = accion.ejecutar(cfp);
 
 		// Crear modelo para la siguiente vista
 		for (Entry<String, Object> par : modeloVista.entrySet()) {
 			request.setAttribute(par.getKey(), par.getValue());
 		}
 
+//		for (Entry<String, Object> par : sesionSalida.entrySet()) {
+//			session.setAttribute(par.getKey(), par.getValue());
+//		}
 		for (Entry<String, Object> par : sesionSalida.entrySet()) {
-			session.setAttribute(par.getKey(), par.getValue());
+			if (par.getValue() == null) {
+				session.removeAttribute(par.getKey());
+			} else {
+				session.setAttribute(par.getKey(), par.getValue());
+			}
 		}
 
 		// Mostrar la siguiente vista
-		request.getRequestDispatcher("/WEB-INF/vistas/" + rutaJsp + ".jsp").forward(request, response);
+		if (ruta.startsWith("redirect:")) {
+			response.sendRedirect(request.getContextPath() + "/cf" + ruta.replace("redirect:", ""));
+		} else {
+			request.getRequestDispatcher("/WEB-INF/vistas/" + ruta + ".jsp").forward(request, response);
+		}
+
 	}
 }

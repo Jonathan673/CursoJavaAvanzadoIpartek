@@ -13,7 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * Servlet implementation class CarritoControllerServlet
  */
-@WebServlet("/carrito")
+//@WebServlet("/carrito")
 public class CarritoControllerServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
