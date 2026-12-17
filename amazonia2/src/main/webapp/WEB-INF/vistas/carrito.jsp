@@ -24,16 +24,16 @@
 				<td><fmt:formatNumber type="currency"
 						value="${l.producto.precio}" /></td>
 				<td><form action="carrito">
-				<input type="hidden" name="id" value="l.producto.id">
-						<a href="carrito?id=${l.producto.id}&cantidad=${l.cantidad-1}">-</a>
-						<input name="cantidad" value="${l.cantidad}">
-						<a href="carrito?id=${l.producto.id}&cantidad=${l.cantidad+1}">+</a>
-					</form>
-					</td>
+						<input type="hidden" name="id" value="l.producto.id"> <a
+							href="carrito?id=${l.producto.id}&cantidad=${l.cantidad-1}">-</a>
+						<input name="cantidad" value="${l.cantidad}"> <a
+							href="carrito?id=${l.producto.id}&cantidad=${l.cantidad+1}">+</a>
+					</form></td>
 				<td><fmt:formatNumber type="currency" value="${l.importe}" /></td>
 				<td><fmt:formatNumber type="currency" value="${l.iva}" /></td>
 				<td><fmt:formatNumber type="currency" value="${l.total}" /></td>
-				<td><a href="carrito/borrar?id=${l.producto.id}">Quitar producto</a></td>
+				<td><a href="carrito/borrar?id=${l.producto.id}">Quitar
+						producto</a></td>
 			</tr>
 
 		</c:forEach>
@@ -47,7 +47,7 @@
 			<td><a href="carrito/vaciar">vaciar carrito</a></td>
 		</tr>
 	</tfoot>
-
+		<a href="comprar">Comprar</a>
 </table>
 
 

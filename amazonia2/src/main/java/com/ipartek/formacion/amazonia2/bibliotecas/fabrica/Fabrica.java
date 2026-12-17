@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
+import com.ipartek.formacion.amazonia2.bibliotecas.exceptions.AccesoDatosException;
 import com.ipartek.formacion.amazonia2.bibliotecas.exceptions.FabricaException;
 
 public class Fabrica {
@@ -30,6 +31,10 @@ public class Fabrica {
 			}
 
 			String nombreClase = props.getProperty(identificador);
+			
+			if(identificador == null) {
+				throw new AccesoDatosException("Nombre identificador no entontrado " + identificador);
+			}
 
 			Class<T> clase = (Class<T>) Class.forName(nombreClase);
 			Constructor<T> constructor = clase.getDeclaredConstructor();

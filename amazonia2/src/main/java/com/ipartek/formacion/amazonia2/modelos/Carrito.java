@@ -1,13 +1,16 @@
 package com.ipartek.formacion.amazonia2.modelos;
 
 import java.math.BigDecimal;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
+import static com.ipartek.formacion.amazonia2.modelos.Globales.*;
+
 public class Carrito {
-	private static final BigDecimal IVA = new BigDecimal("0.21");
+//	private static final BigDecimal IVA = new BigDecimal("0.21");
 
 	private Map<Long, Linea> lineas = new HashMap<>();
 
