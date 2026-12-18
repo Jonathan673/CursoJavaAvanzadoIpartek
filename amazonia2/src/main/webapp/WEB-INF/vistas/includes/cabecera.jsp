@@ -16,6 +16,9 @@
 		<p>Amazonia</p>
 		<c:if test="${sessionScope.usuario != null}">
 			<p>Hola ${sessionScope.usuario.email}</p>
+			<%-- <c:if test="${sessionScope.usuario !=null}">
+				<p>Hola ${sessionScope.usuario.cliente.get().nombre}</p>
+			</c:if> --%>
 		</c:if>
 		<ul class="menuCabecera">
 			<li><a href="">Principal</a></li>

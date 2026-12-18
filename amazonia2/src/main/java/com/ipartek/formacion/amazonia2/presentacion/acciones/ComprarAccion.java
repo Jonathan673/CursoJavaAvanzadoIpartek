@@ -16,34 +16,66 @@ public class ComprarAccion {
 	@Ruta("/comprar")
 	public String comprar(ControladorFrontalParametros cfp) {
 		Usuario usuario = (Usuario) cfp.sesionEntrada().get("usuario");
+		if (usuario == null) {
+			return "redirect:/login";
+		}
+
 		Carrito carrito = (Carrito) cfp.sesionEntrada().get("carrito");
 
 		Optional<Cliente> cliente = usuario.getCliente();
 
-		Factura factura = new Factura(null, "2026-0001", LocalDate.now(), new Cliente(1L, null, null, null));// cliente.get());
+		if (cliente.isEmpty()) {
+			return "redirect:/";
+		}
+
+//		Factura factura = new Factura(null, "2026-0004", LocalDate.now(), cliente.get());
+		DaoFactura dao = Fabrica.fabricar("dao.factura");
+
+		Optional<String> numeroUltimo = dao.ultimoNumeroFacturaDeEsteAnio();
+
+		LocalDate hoy = LocalDate.now();
+
+		int anio;
+		int numeroNuevo;
+
+		if (numeroUltimo.isPresent()) {
+			String[] partes = numeroUltimo.get().split("-");
+
+			String sAnio = partes[0];
+			String sNumero = partes[1];
+
+			anio = Integer.parseInt(sAnio);
+			int numero = Integer.parseInt(sNumero);
+
+			numeroNuevo = numero + 1;
+		} else {
+			anio = hoy.getYear();
+			numeroNuevo = 1;
+		}
+
+		String numeroFactura = String.format("%d-%04d", anio, numeroNuevo);
+
+		Factura factura = new Factura(null, numeroFactura, hoy, cliente.get());
 
 		for (Carrito.Linea linea : carrito.getLineas()) {
 			factura.getLineas().add(new Factura.Linea(linea.getProducto(), linea.getCantidad()));
 		}
 
-//		factura.getLineas().add(new Factura.Linea(null, null));
-
-		DaoFactura dao = Fabrica.fabricar("dao.factura");
+//		DaoFactura dao = Fabrica.fabricar("dao.factura");
 		Factura facturaInsertada = dao.insertar(factura);
-//		Factura facturaInsertada = dao.insertar("id");
 
-//		return "redirect:/factura?id=" + facturaInsertada.getId();
+		return "redirect:/factura?id=" + facturaInsertada.getId();
 //		return "redirect:/factura";
-		return "redirect:/";
+//		return "redirect:/";
 	}
 
 	@Ruta("/factura")
 	public String factura(ControladorFrontalParametros cfp) {
-//		Long id = cfp.getParametroLong("id");
-//		DaoFactura dao = Fabrica.fabricar("dao.factura");
-//		Factura factura = dao.obtenerPorId(id);
-//		
-//		cfp.modeloSalida().put("factura", factura);
+		Long id = cfp.getParametroLong("id");
+		DaoFactura dao = Fabrica.fabricar("dao.factura");
+		Optional<Factura> factura = dao.obtenerPorId(id);
+
+		cfp.modeloSalida().put("factura", factura.get());
 
 		return "factura";
 	}

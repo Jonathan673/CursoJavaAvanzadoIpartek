@@ -82,7 +82,7 @@ public class JDBCHelper {
 		Iterable<T> objetos = ejecutarConsulta(sql, mapeador, args);
 
 		if (objetos.iterator().hasNext()) {
-			return Optional.of(objetos.iterator().next());
+			return Optional.ofNullable(objetos.iterator().next());
 		}
 		return Optional.empty();
 	}
