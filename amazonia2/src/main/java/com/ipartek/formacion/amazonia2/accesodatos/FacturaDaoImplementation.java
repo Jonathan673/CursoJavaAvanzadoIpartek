@@ -12,40 +12,12 @@ import com.ipartek.formacion.amazonia2.modelos.Factura.Linea;
 import com.ipartek.formacion.amazonia2.modelos.Producto;
 
 public class FacturaDaoImplementation implements DaoFactura {
-	private static final String SQL_ULTIMO_NUMERO_FACTURA = """
-			SELECT max(numero)
-			FROM facturas
-			where numero
-			LIKE concat(extract(year from current_date),'-____');
-			""";
+	private static final String SQL_ULTIMO_NUMERO_FACTURA = "select ultima_factura()";
 
-	private static final String SQL_SELECT_ID_LINEAS = """
-			SELECT
-			    id, nombre, precio, cantidad
-			FROM
-			    facturas_has_productos fp
-			        JOIN
-			    productos p ON fp.productos_id = p.id
-			WHERE
-				facturas_id = ?;
-			""";
-
-	private static final String SQL_SELECT_ID = """
-			SELECT
-			    f.id AS f_id,
-			    f.numero AS f_numero,
-			    f.fecha AS f_fecha,
-			    c.id AS c_id,
-			    c.nombre AS c_nombre,
-			    c.apellidos AS c_apellidos,
-			    c.nif AS c_nif
-			FROM
-			    facturas f
-			        JOIN
-			    clientes c ON f.clientes_id = c.id
-			WHERE
-			    f.id = ?;
-			""";
+//esto es usando la vista en sql
+	private static final String SQL_SELECT_ID_LINEAS = "SELECT * FROM factura_lineas_vista WHERE f_id = ?";
+//esto es usando la vista en sql
+	private static final String SQL_SELECT_ID = "SELECT * FROM factura_vista WHERE f_id = ?";
 
 	public static final MapeadorSelect<Factura> MAPEADOR_OBTENER_POR_ID = rs -> {
 		// @formatter:off

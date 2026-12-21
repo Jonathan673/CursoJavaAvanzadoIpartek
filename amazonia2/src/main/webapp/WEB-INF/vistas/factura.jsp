@@ -46,9 +46,9 @@
 	<tfoot>
 		<tr>
 			<td colspan="3"></td>
-			<td><fmt:formatNumber type="currency" value="${carrito.importe}" /></td>
-			<td><fmt:formatNumber type="currency" value="${carrito.iva}" /></td>
-			<td><fmt:formatNumber type="currency" value="${carrito.total}" /></td>
+			<td><fmt:formatNumber type="currency" value="${factura.importe}" /></td>
+			<td><fmt:formatNumber type="currency" value="${factura.iva}" /></td>
+			<td><fmt:formatNumber type="currency" value="${factura.total}" /></td>
 		</tr>
 	</tfoot>
 	<a href="comprar">Comprar</a>
