@@ -13,6 +13,7 @@ import com.ipartek.formacion.amazonia2.modelos.Producto;
 
 public class FacturaDaoImplementation implements DaoFactura {
 	private static final String SQL_ULTIMO_NUMERO_FACTURA = "select ultima_factura()";
+	private static final String SQL_CREAR_FACTURA = "CALL crear_factura(?)";
 
 //esto es usando la vista en sql
 	private static final String SQL_SELECT_ID_LINEAS = "SELECT * FROM factura_lineas_vista WHERE f_id = ?";
@@ -60,13 +61,14 @@ public class FacturaDaoImplementation implements DaoFactura {
 		return factura;
 	}
 
+//	@Override
+//	public Factura insertar(Factura factura) {
+//		Optional<Long> id = JDBC.ejecutarCambio("INSERT INTO facturas (numero, fecha, clientes_id) VALUES (?,?,?)",
+//				factura.getNumero(), factura.getFecha(), factura.getCliente().getId());
+//
+//		factura.setId(id.get());
 	@Override
-	public Factura insertar(Factura factura) {
-		Optional<Long> id = JDBC.ejecutarCambio("INSERT INTO facturas (numero, fecha, clientes_id) VALUES (?,?,?)",
-				factura.getNumero(), factura.getFecha(), factura.getCliente().getId());
-
-		factura.setId(id.get());
-
+	public Factura insertarLineas(Factura factura) {
 		for (Linea linea : factura.getLineas()) {
 			JDBC.ejecutarCambio(
 					"INSERT INTO facturas_has_productos (facturas_id, productos_id, cantidad) VALUES (?,?,?)",
@@ -80,5 +82,11 @@ public class FacturaDaoImplementation implements DaoFactura {
 	public Optional<String> ultimoNumeroFacturaDeEsteAnio() {
 		return JDBC.ejecutarConsultaUno(SQL_ULTIMO_NUMERO_FACTURA, rs -> rs.getString(1));
 	}
+
+	@Override
+	public Factura crearFactura(Long idCliente) {
+		return JDBC.ejecutarConsultaUno(SQL_CREAR_FACTURA, MAPEADOR_OBTENER_POR_ID, idCliente).orElse(null);
+	}
+
 
 }

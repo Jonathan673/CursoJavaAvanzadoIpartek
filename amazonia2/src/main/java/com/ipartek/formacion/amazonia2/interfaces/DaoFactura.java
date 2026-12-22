@@ -7,4 +7,6 @@ import com.ipartek.formacion.amazonia2.modelos.Factura;
 
 public interface DaoFactura extends DaoInterface<Factura>{
 	Optional<String> ultimoNumeroFacturaDeEsteAnio();
+	Factura crearFactura(Long idCliente);
+	Factura insertarLineas(Factura factura);
 }

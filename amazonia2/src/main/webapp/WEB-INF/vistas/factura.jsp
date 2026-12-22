@@ -1,4 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
+ <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ include file="/WEB-INF/vistas/includes/cabecera.jsp"%>
 
@@ -10,11 +10,11 @@
 	<dt>Número</dt>
 	<dd>${factura.numero}</dd>
 	<dt>Nombre</dt>
-	<dd>${factura.cliente.nombre}</dd>
+	<dd>${factura.usuario.nombre}</dd>
 	<dt>Apellidos</dt>
-	<dd>${factura.cliente.apellidos}</dd>
+	<dd>${factura.usuario.correo}</dd>
 	<dt>Nif</dt>
-	<dd>${factura.cliente.nif}</dd>
+	<dd>${factura.usuario.rol}</dd>
 </dl>
 
 <table>
@@ -32,9 +32,9 @@
 	<tbody>
 		<c:forEach items="${carrito.lineas}" var="l">
 			<tr>
-				<td>${l.producto.nombre}</td>
+				<td>${l.videojuego.nombre}</td>
 				<td><fmt:formatNumber type="currency"
-						value="${l.producto.precio}" /></td>
+						value="${l.videojuego.precio}" /></td>
 				<td><input name="cantidad" value="${l.cantidad}" readonly></td>
 				<td><fmt:formatNumber type="currency" value="${l.importe}" /></td>
 				<td><fmt:formatNumber type="currency" value="${l.iva}" /></td>
@@ -56,4 +56,4 @@
 
 
 
-<%@ include file="/WEB-INF/vistas/includes/pie.jsp"%>
+<%@ include file="/WEB-INF/vistas/includes/pie.jsp"%> 

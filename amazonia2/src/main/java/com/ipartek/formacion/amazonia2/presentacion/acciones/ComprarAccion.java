@@ -30,39 +30,42 @@ public class ComprarAccion {
 
 //		Factura factura = new Factura(null, "2026-0004", LocalDate.now(), cliente.get());
 		DaoFactura dao = Fabrica.fabricar("dao.factura");
-
-		Optional<String> numeroUltimo = dao.ultimoNumeroFacturaDeEsteAnio();
-
-		LocalDate hoy = LocalDate.now();
-
-		int anio;
-		int numeroNuevo;
-
-		if (numeroUltimo.isPresent()) {
-			String[] partes = numeroUltimo.get().split("-");
-
-			String sAnio = partes[0];
-			String sNumero = partes[1];
-
-			anio = Integer.parseInt(sAnio);
-			int numero = Integer.parseInt(sNumero);
-
-			numeroNuevo = numero + 1;
-		} else {
-			anio = hoy.getYear();
-			numeroNuevo = 1;
-		}
-
-		String numeroFactura = String.format("%d-%04d", anio, numeroNuevo);
-
-		Factura factura = new Factura(null, numeroFactura, hoy, cliente.get());
-
+//comentado por un procedimiento almacenado
+//		Optional<String> numeroUltimo = dao.ultimoNumeroFacturaDeEsteAnio();
+//
+//		LocalDate hoy = LocalDate.now();
+//
+//		int anio;
+//		int numeroNuevo;
+//
+//		if (numeroUltimo.isPresent()) {
+//			String[] partes = numeroUltimo.get().split("-");
+//
+//			String sAnio = partes[0];
+//			String sNumero = partes[1];
+//
+//			anio = Integer.parseInt(sAnio);
+//			int numero = Integer.parseInt(sNumero);
+//
+//			numeroNuevo = numero + 1;
+//		} else {
+//			anio = hoy.getYear();
+//			numeroNuevo = 1;
+//		}
+//
+//		String numeroFactura = String.format("%d-%04d", anio, numeroNuevo);
+//
+//		Factura factura = new Factura(null, numeroFactura, hoy, cliente.get());
+//comentado por un procedimiento almacenado
+		Factura factura = dao.crearFactura(cliente.get().getId());
+		
 		for (Carrito.Linea linea : carrito.getLineas()) {
 			factura.getLineas().add(new Factura.Linea(linea.getProducto(), linea.getCantidad()));
 		}
 
 //		DaoFactura dao = Fabrica.fabricar("dao.factura");
-		Factura facturaInsertada = dao.insertar(factura);
+//		Factura facturaInsertada = dao.insertar(factura);
+		Factura facturaInsertada = dao.insertarLineas(factura);
 
 		return "redirect:/factura?id=" + facturaInsertada.getId();
 //		return "redirect:/factura";
