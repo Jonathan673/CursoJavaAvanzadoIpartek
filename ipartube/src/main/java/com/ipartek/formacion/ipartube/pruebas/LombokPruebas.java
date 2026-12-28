@@ -16,6 +16,9 @@ public class LombokPruebas {
 
 		var paco = Usuario.builder().nombre("Paco").email("p").password("1234").rol(admin).build();
 		var pepe = Usuario.builder().nombre("pepe").email("p").password("1234").rol(usuario).build();
+		
+		System.out.println(paco);
+		System.out.println(pepe);
 	}
 
 }
