@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence
     https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
-    version="3.2">
-
-	<persistence-unit name="com.ipartek.formacion.ipartube.entidades">
+	version="3.2">
+	<!-- nombre de unidad de persistencia por convención de la clase DaoJpa -->
+	<persistence-unit
+		name="com.ipartek.formacion.bibliotecas.accesodatos">
 		<class>com.ipartek.formacion.ipartube.entidades.Rol</class>
 		<class>com.ipartek.formacion.ipartube.entidades.Usuario</class>
 		<class>com.ipartek.formacion.ipartube.entidades.Video</class>
@@ -30,39 +31,12 @@
 		</properties>
 
 	</persistence-unit>
-<!--     <persistence-unit
-        name="com.ipartek.formacion.ipartube.entidades"
-        transaction-type="RESOURCE_LOCAL">
-
-        Entidades
-        <class>com.ipartek.formacion.ipartube.entidades.Rol</class>
-        <class>com.ipartek.formacion.ipartube.entidades.Usuario</class>
-
-        <properties>
-
-            Conexión SQLite
-            <property name="jakarta.persistence.jdbc.driver"
-                value="org.sqlite.JDBC"/>
-
-            <property name="jakarta.persistence.jdbc.url"
-                value="jdbc:sqlite:ipartube.db"/>
-
-            Dialecto SQLite
-            <property name="hibernate.dialect"
-                value="org.hibernate.community.dialect.SQLiteDialect"/>
-
-            Creación y actualización de tablas
-            <property name="hibernate.hbm2ddl.auto"
-                value="create"/>
-
-            Mostrar SQL
-            <property name="hibernate.show_sql"
-                value="true"/>
-
-            <property name="hibernate.format_sql"
-                value="true"/>
-
-        </properties>
-
-    </persistence-unit> -->
+	<!-- <persistence-unit name="com.ipartek.formacion.ipartube.entidades" transaction-type="RESOURCE_LOCAL"> 
+		Entidades <class>com.ipartek.formacion.ipartube.entidades.Rol</class> <class>com.ipartek.formacion.ipartube.entidades.Usuario</class> 
+		<properties> Conexión SQLite <property name="jakarta.persistence.jdbc.driver" 
+		value="org.sqlite.JDBC"/> <property name="jakarta.persistence.jdbc.url" value="jdbc:sqlite:ipartube.db"/> 
+		Dialecto SQLite <property name="hibernate.dialect" value="org.hibernate.community.dialect.SQLiteDialect"/> 
+		Creación y actualización de tablas <property name="hibernate.hbm2ddl.auto" 
+		value="create"/> Mostrar SQL <property name="hibernate.show_sql" value="true"/> 
+		<property name="hibernate.format_sql" value="true"/> </properties> </persistence-unit> -->
 </persistence>

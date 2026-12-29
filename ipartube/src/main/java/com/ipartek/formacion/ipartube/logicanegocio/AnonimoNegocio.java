@@ -1,0 +1,15 @@
+package com.ipartek.formacion.ipartube.logicanegocio;
+
+import com.ipartek.formacion.ipartube.entidades.Usuario;
+
+public interface AnonimoNegocio {
+	Usuario registrarUsuario(Usuario usuario);
+
+	Usuario iniciarSesion(Usuario usuario);
+
+//	Iterable<Video> listarVideos();
+//
+//	Iterable<Video> listarVideosCanal(Long idCanal);
+//
+//	Iterable<Video> listarCanales();
+}
