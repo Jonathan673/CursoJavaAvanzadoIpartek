@@ -32,7 +32,7 @@ public class DaoVideoPruebas {
 				"Este es un canal bien perrón destinado a lo bizarro (no se, es que se me acababan las cosas que hacer y he empezado a desvariar)")
 				.usuario(Usuario.builder().id(2L).build()).build());
 
-		// listamos cosas
+// listamos los canales
 		Iterable<Canal> canales = daoCanal.obtenerTodos();
 
 		for (Canal canal : canales) {
@@ -40,26 +40,40 @@ public class DaoVideoPruebas {
 		}
 
 //creación de varios vídeos
-		daoVideo.insertar(Video.builder().nombre("Voy a la calle y pasa esto!!!!!!!!!!!!!!!!").descripcion(
+		daoVideo.insertar(Video.builder().titulo("Voy a la calle y pasa esto!!!!!!!!!!!!!!!!").descripcion(
 				"En el vídeo de hoy salgo a tocar cesped despues de estar 48 horas seguidas jugando al lolillo (sale mal)")
 				.url("/tocando-cesped").canal(Canal.builder().id(1L).build()).build());
-		daoVideo.insertar(Video.builder().nombre("Mr beast me saluda y me da 1€ por tirarme de un avión hell yeah")
+		daoVideo.insertar(Video.builder().titulo("Mr beast me saluda y me da 1€ por tirarme de un avión hell yeah")
 				.descripcion("No me han puesto un BAN de milagro chavaleh").url("/mr-beast-me-saluda")
 				.canal(Canal.builder().id(1L).build()).build());
-		daoVideo.insertar(Video.builder().nombre("Mostrando mi cara")
+		daoVideo.insertar(Video.builder().titulo("Mostrando mi cara")
 				.descripcion("En el vídeo de hoy salgo por primera vez en cámara").url("/tocando-cesped")
 				.canal(Canal.builder().id(2L).build()).build());
-		daoVideo.insertar(Video.builder().nombre("Epic unboxing de una caja de dudosa procedencia (Sale mal)")
+		daoVideo.insertar(Video.builder().titulo("Epic unboxing de una caja de dudosa procedencia (Sale mal)")
 				.descripcion("Chavaleeeehhh hoy he hesho la compra en la deep web").url("/tocando-cesped")
 				.canal(Canal.builder().id(2L).build()).build());
 
-		// listamos cosas
+// listamos cosas
+		System.out.println("LISTADO COMPLETO");
 		Iterable<Video> videos = daoVideo.obtenerTodos();
 
 		for (Video video : videos) {
 			System.out.println(video);
 		}
-
+//probamos el borrado
+		System.out.println("BORRADO");
+		daoVideo.borrar(2L);
+		for (Video video : daoVideo.obtenerTodos()) {
+			System.out.println(video);
+		}
+		//// Probamos la modificación (es así pero hay que rellenar los datos)
+		System.out.println("MODIFICACIÓN");
+		daoVideo.modificar(Video.builder().titulo(
+				"Prueba Modificado   esto ya esta modificado.")
+				.build());
+		//// buscamos un video concreto
+		System.out.println("BÚSQUEDA INDIVIDUAL");
+		System.out.println(daoVideo.obtenerPorId(1L));
 	}
 
 }

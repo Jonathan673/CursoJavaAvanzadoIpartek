@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
@@ -30,7 +31,8 @@ public class Video {
 	@NotBlank
 	@NotNull
 	@Size(max = 200)
-	private String nombre;
+	private String titulo;
+	@Lob
 	@Size(max = 1500)
 	private String descripcion;
 	@NotBlank
