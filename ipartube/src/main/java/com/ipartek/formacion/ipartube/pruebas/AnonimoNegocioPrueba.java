@@ -34,6 +34,9 @@ public class AnonimoNegocioPrueba {
 		var nose = daoVideo.insertar(Video.builder().titulo("aaagfaaa").descripcion("descripción")
 				.url("https://www.youtube.com/embed/Q2FzZSBD5LE").canal(general).build());
 		
+		//me salian warnings y me estaban danto toc
+		System.out.println(treasure);
+		System.out.println(nose);
 		
 		
 		for(Video video:daoVideo.obtenerTodos()) {
